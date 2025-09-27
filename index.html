@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>chaplA.i.n | Cardology Cartomancy Expert</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.12.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>chaplA.i.n</h1>
+        <p>The Cardology Cartomancy Expert</p>
+      </header>
+
+      <main>
+        <section id="input-section">
+          <p>
+            Enter your date of birth to reveal the sacred hand of cards that defines your life's path, purpose, and karmic journey, according to the <em>Cards of Cultivation</em> system.
+          </p>
+          <form id="birth-card-form">
+            <div class="form-group">
+              <label for="birthdate">Date of Birth</label>
+              <input type="date" id="birthdate" name="birthdate" required />
+            </div>
+            <button type="submit" class="cta-button">Reveal My Cards</button>
+          </form>
+        </section>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Consulting the cosmos...</p>
+        </div>
+
+        <section id="results-section" class="hidden">
+          <div id="reading-summary"></div>
+          
+          <h2>Your Foundational Blueprint</h2>
+          <div id="birth-card-container" class="card-grid"></div>
+
+          <h2>Your Personal Hand</h2>
+          <div id="personal-hand-container" class="card-grid"></div>
+          
+          <h2>Your Karmic Cards</h2>
+          <div id="karma-cards-container" class="card-grid"></div>
+        </section>
+
+        <section id="ai-section" class="hidden">
+            <h2>Ask chaplA.i.n</h2>
+            <p>Your reading has been revealed. Now, ask for a deeper interpretation of your cards.</p>
+            <form id="ai-form">
+                <div class="form-group">
+                    <label for="ai-question">Your Question:</label>
+                    <textarea id="ai-question" name="ai-question" rows="3" placeholder="e.g., What does my Sun Card say about my leadership style?"></textarea>
+                </div>
+                <button type="submit" class="cta-button">Consult the A.I.</button>
+            </form>
+            <div id="ai-response-container">
+                <div id="ai-loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>chaplA.i.n is interpreting...</p>
+                </div>
+                <div id="ai-response"></div>
+            </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Powered by the <em>Cards of Cultivation</em> system by MistaOptiMystic and Gemini.</p>
+      </footer>
+    </div>
+  </body>
+</html>
